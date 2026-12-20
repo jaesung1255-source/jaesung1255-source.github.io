@@ -146,7 +146,7 @@ ${ad()}
 <div class="chips" style="margin-top:14px">${SAL_STEPS.filter((x) => x % 1000 === 0).map((x) => `<a href="/salary/${x}/">${man(x * 1e4)}</a>`).join('')}</div>`,
     script: SALARY_SCRIPT,
     faq: [[`연봉 ${label}의 월 실수령액은 얼마인가요?`, `${Y}년 기준 약 ${won(s.net)}입니다(비과세 20만원, 부양가족 1명 기준).`],
-      [`연봉 ${label}의 세금은 얼마인가요?`, `근로소득세 월 ${won(s.incomeTax)}, 지방소득세 월 ${won(s.localTax)}로 추정됩니다.`],
+      [`연봉 ${label}의 세금은 얼마인가요?`, `근로소득세 월 ${won(s.incomeTax)}, 지방소득세 월 ${won(s.localTax)}으로 추정됩니다.`],
       [`연봉 ${label}의 4대보험료는 얼마인가요?`, `국민연금 ${won(s.pension)}, 건강보험 ${won(s.health)}, 장기요양 ${won(s.care)}, 고용보험 ${won(s.employment)}으로 월 ${won(s.pension + s.health + s.care + s.employment)}입니다.`]]
   });
 }
@@ -297,6 +297,9 @@ ${cfg.contactEmail ? `<p>문의: ${esc(cfg.contactEmail)}</p>` : ''}<p>시행일
 /* ---------------- 정적 파일 ---------------- */
 fs.copyFileSync(path.join(__dirname, 'src/style.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(__dirname, 'src/calc.js'), path.join(OUT, 'calc.js'));
+// static/ 폴더의 파일(검색엔진 소유 확인 파일 등)은 그대로 복사
+const STATIC = path.join(__dirname, 'static');
+if (fs.existsSync(STATIC)) fs.cpSync(STATIC, OUT, { recursive: true });
 write('404.html', `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>페이지를 찾을 수 없습니다</title><link rel="stylesheet" href="/style.css"></head><body><main><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">홈으로 가기</a></p></main></body></html>`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${SITE}${p.url}</loc><lastmod>${TODAY}</lastmod><priority>${p.priority.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`);
