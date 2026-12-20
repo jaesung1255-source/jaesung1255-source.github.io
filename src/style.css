@@ -1,0 +1,36 @@
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--sub:#5b6470;--line:#e3e6ea;--accent:#2457d6;--accent-soft:#eaf0ff;--good:#0a7f4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top .logo{font-weight:800;font-size:18px;color:var(--ink)}
+header.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.35;margin:8px 0 6px}
+h2{font-size:20px;margin:32px 0 10px}
+.lead{color:var(--sub);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;font-size:17px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}
+.big{font-size:30px;font-weight:800;color:var(--accent);margin:2px 0}
+.result-label{font-size:14px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f0f2f5;font-weight:600}
+tr.hl td{background:var(--accent-soft);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+.tile:hover{border-color:var(--accent);text-decoration:none}
+.tile b{display:block;font-size:17px;margin-bottom:4px}.tile span{color:var(--sub);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.ad{margin:18px 0;min-height:0}
+.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0;color:#333}
+footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var(--sub)}
+footer .in{max-width:860px;margin:0 auto;padding:18px 16px}
+.crumb{font-size:13px;color:var(--sub)}

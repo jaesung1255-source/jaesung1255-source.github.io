@@ -1,0 +1,20 @@
+{
+  "siteName": "생활계산기",
+  "siteUrl": "https://jaesung1255-source.github.io",
+  "description": "2026년 기준 연봉 실수령액, 시급·월급, 퇴직금, 대출 이자, 적금 이자를 바로 계산해 보세요.",
+  "adsenseClient": "",
+  "coupangBannerHtml": "",
+  "contactEmail": "",
+  "indexNowKey": "1aa874fe4bbe7a528d8f12a65f4d8bb6",
+  "rates": {
+    "year": 2026,
+    "pension": 0.0475,
+    "pensionMin": 400000,
+    "pensionMax": 6370000,
+    "health": 0.03595,
+    "longTermCareOfHealth": 0.1314,
+    "employment": 0.009,
+    "minimumWage": 10320,
+    "interestTax": 0.154
+  }
+}

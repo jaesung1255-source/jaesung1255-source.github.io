@@ -1,0 +1,55 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 18 1 * *'   # 매달 1일 03:00 KST 자동 재빌드 (기준일·사이트맵 갱신)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: node build.js
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Notify search engines (IndexNow → Bing·Naver 등)
+        
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        run: |
+          sleep 30
+          node -e '
+            const fs=require("fs");const urls=fs.readFileSync("dist/urls.txt","utf8").trim().split("\n");
+            const body={host:process.argv[1],key:process.argv[2],keyLocation:"https://"+process.argv[1]+"/"+process.argv[2]+".txt",urlList:urls.slice(0,10000)};
+            fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(body)})
+              .then(r=>console.log("IndexNow",r.status));
+          ' "$(node -p 'new URL((process.env.SITE_URL||require("./config.json").siteUrl)).host')" "$(node -p 'process.env.INDEXNOW_KEY||require("./config.json").indexNowKey')"
