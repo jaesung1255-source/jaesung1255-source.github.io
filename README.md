@@ -9,22 +9,13 @@ Google AdSense 광고(선택적으로 쿠팡 파트너스)로 수익이 납니�
 - 계산은 전부 브라우저에서 처리 → 유지보수 거의 없음
 - 필요한 돈: 도메인 1년 약 1~2만원 (AdSense 승인에 사실상 필수)
 
-## 직접 해야 하는 일 (한 번만)
+## 사이트 주소
+처음에는 무료 주소 https://jaesung1255-source.github.io 로 운영합니다.
+나중에 도메인을 사면 저장소 Variables에 `SITE_URL=https://내도메인` 을 넣고 Settings → Pages → Custom domain 에 도메인을 입력하면 됩니다.
 
-1. **도메인 구매** (가비아, Cloudflare Registrar 등). 예: `moneycalc.kr`
-2. **GitHub 공개 저장소 만들기** → 이 폴더의 파일을 전부 올리기 (`dist` 폴더 제외)
-3. 저장소 **Settings → Pages → Source: GitHub Actions** 선택
-4. **Settings → Secrets and variables → Actions → Variables** 에 추가
-   - `SITE_URL` = `https://내도메인`
-   - `INDEXNOW_KEY` = `1aa874fe4bbe7a528d8f12a65f4d8bb6` (미리 만들어 둔 값, 그대로 사용)
-5. **Settings → Pages → Custom domain** 에 도메인 입력, 도메인 업체 DNS에 아래 등록
-   - A 레코드 `@` → 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
-   - CNAME `www` → `<GitHub아이디>.github.io`
-   - 연결되면 "Enforce HTTPS" 체크
-6. **Actions 탭 → build-and-deploy → Run workflow** 로 첫 배포
-7. **Google Search Console**, **네이버 서치어드바이저**에 사이트 등록 → `/sitemap.xml` 제출
-8. 사이트가 공개되고 1~2주 뒤 **Google AdSense 신청**. 승인되면 Variables에 `ADSENSE_CLIENT` = `ca-pub-xxxxxxxx` 추가 → 자동으로 광고·ads.txt 적용
-9. (선택) **쿠팡 파트너스** 가입 후 배너 HTML을 `config.json` 의 `coupangBannerHtml` 에 넣기 (대가성 문구는 자동 표시)
+## 광고 붙이기
+- AdSense 승인 후 저장소 Settings → Secrets and variables → Actions → Variables 에 `ADSENSE_CLIENT=ca-pub-xxxx` 추가 → 다음 배포부터 광고·ads.txt 자동 적용
+- 쿠팡 파트너스 배너 HTML은 `config.json` 의 `coupangBannerHtml` 에 넣기 (대가성 문구 자동 표시)
 
 ## 1년에 한 번 할 일
 매년 1월, `config.json` 의 `rates` (국민연금·건강보험·고용보험 요율, 최저시급, 연도)만 새 값으로 고치면
